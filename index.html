@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Биржа с нуля</title>
+<meta name="claude:search" content="Мобильный курс на русском об основах биржи для полного новичка: 26 коротких уроков, интерактивные тренажёры, словарь, экзамен и личный план. Оформлен как старинная облигация: за каждый урок гасится купон. Прогресс сохраняется, можно поставить на экран телефона.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Основы биржи для новичка: акции, облигации, фонды, риск и первая покупка.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Биржа с нуля">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#a81650">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" tabindex="-1"></main>
+<nav id="tabs" aria-label="Разделы">
+  <a href="#kurs">Курс</a><a href="#praktika">Тренажёры</a><a href="#slovar">Словарь</a><a href="#final">Финал</a>
+</nav>
+<dialog id="sheet" aria-labelledby="sheet-t"><h2 id="sheet-t"></h2><p id="sheet-p"></p><button type="button" class="btn" id="sheet-x">Понятно</button></dialog>
+<script src="content.js"></script>
+<script src="widgets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
