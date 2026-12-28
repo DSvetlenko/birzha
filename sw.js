@@ -1,5 +1,5 @@
 // При любом изменении файлов поменяй номер версии, иначе на телефоне останется старая копия.
-const V = 'birzha-1';
+const V = 'birzha-2';
 const FILES = ['./', 'index.html', 'style.css', 'content.js', 'widgets.js', 'app.js', 'manifest.json',
   'fonts/yeseva-one-cyrillic-400-normal.woff2', 'fonts/yeseva-one-latin-400-normal.woff2',
   'fonts/golos-text-cyrillic-wght-normal.woff2', 'fonts/golos-text-latin-wght-normal.woff2',

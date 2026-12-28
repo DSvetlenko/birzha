@@ -52,8 +52,14 @@ function home() {
     <a class="btn sun" href="${cur ? '#urok-' + cur.id : '#final'}">${cur ? (d || S.last ? 'Продолжить: ' + cur.t : 'Начать первый урок') : 'К экзамену'}</a></div></section>
     ${standalone || S.hide ? '' : `<section class="install"><div class="wrap"><h2>Поставь как приложение</h2><p>Лучше сразу, до первого урока: у приложения своя память, и прогресс из браузера в него сам не перейдёт.</p><ol><li>Открой эту страницу в Safari и нажми «Поделиться». Если кнопки не видно, она внутри меню «···».</li><li>Выбери «На экран Домой». Если пункта нет, нажми «Ещё» или пролистай список.</li><li>Нажми «Добавить» и дальше открывай курс с иконки.</li></ol><button type="button" id="hide">Скрыть подсказку</button></div></section>`}
     <div class="wrap">${COURSE.map(m => `<section class="mod ${tone(m)}"><header>${rosette(m.id)}<div><h2>${m.t}</h2><p>${m.lessons.filter((_, i) => S.done[`${m.id}-${i + 1}`]).length} из ${m.lessons.length} уроков</p></div></header><ol class="sheet">${m.lessons.map((l, i) => { const id = `${m.id}-${i + 1}`; return `<li><a href="#urok-${id}"><span class="n">${L.findIndex(x => x.id === id) + 1}</span><span><strong>${l.t}</strong><small>${l.m} ${plural(l.m, 'минута', 'минуты', 'минут')}</small></span>${S.done[id] ? '<span class="stamp">Погашен</span>' : ''}</a></li>`; }).join('')}</ol></section>`).join('')}
-    <p class="fine">Это учебные материалы, а не советы, что покупать. Все цифры в тренажёрах условные. Перед вложениями проверь правила и налоги своей страны.</p></div>`;
+    <p class="msg" id="off" aria-live="polite"></p><p class="fine">Это учебные материалы, а не советы, что покупать. Все цифры в тренажёрах условные. Перед вложениями проверь правила и налоги своей страны.</p></div>`;
+  offline();
   $('#hide')?.addEventListener('click', () => { S.hide = true; save(); $('.install').remove(); });
+}
+
+/* Сообщаем о работе без сети, только когда все файлы действительно сохранены */
+async function offline() {
+  try { if (self !== top) return; await navigator.serviceWorker.ready; const k = (await caches.keys()).find(x => x.startsWith('birzha-')); if (k && (await (await caches.open(k)).keys()).length >= 14 && $('#off')) $('#off').textContent = 'Курс сохранён на телефоне: уроки откроются и без интернета.'; } catch {}
 }
 
 function question(q, picked, onPick, { exam } = {}) {
