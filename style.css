@@ -39,7 +39,7 @@ main{outline:0;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .cover .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:min(62vh,500px);justify-content:space-between;gap:22px}
 .cover h1{font-size:clamp(46px,14vw,78px);line-height:.98}
 .cover .title{background:#a81650;padding:14px 22px;border-radius:50%/40%;box-shadow:0 0 26px 26px #a81650}
-.cover p{margin:10px 0 0;max-width:30ch}
+.cover p{margin:10px auto 0;max-width:30ch}
 .meter{width:100%;max-width:420px}
 .meter b{font:400 34px/1 Yeseva,serif}
 .bar{height:10px;background:#7d0c39;border-radius:5px;overflow:hidden;margin-top:8px}
